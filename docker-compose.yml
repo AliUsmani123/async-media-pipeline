@@ -1,0 +1,13 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  worker:
+    build: .
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./samples:/srv/samples
+      - ./output:/srv/output
+    depends_on: [redis]
